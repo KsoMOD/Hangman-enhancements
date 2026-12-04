@@ -1,0 +1,17 @@
+# Dependencies and build output
+node_modules
+dist
+dist-ssr
+*.local
+
+# Local DynamoDB data
+docker/
+
+# Logs
+*.log
+
+# Editor / OS files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store

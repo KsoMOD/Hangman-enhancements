@@ -1,0 +1,54 @@
+services:
+  # Local DynamoDB database
+  dynamodb-local:
+    image: amazon/dynamodb-local:latest
+    container_name: dynamodb-local
+    command: "-jar DynamoDBLocal.jar -sharedDb -dbPath ./data"
+    ports:
+      - "8000:8000"
+    volumes:
+      - "./docker/dynamodb:/home/dynamodblocal/data"
+    working_dir: /home/dynamodblocal
+    user: root
+    restart: unless-stopped
+
+  # Web UI for browsing the Players table (http://localhost:8001)
+  dynamodb-admin:
+    image: aaronshaf/dynamodb-admin
+    container_name: dynamodb-admin
+    ports:
+      - "8001:8001"
+    environment:
+      DYNAMO_ENDPOINT: http://dynamodb-local:8000
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: local
+      AWS_SECRET_ACCESS_KEY: local
+    depends_on:
+      - dynamodb-local
+
+  # Express API (http://localhost:5000)
+  api:
+    build: ./server
+    container_name: hangman-api
+    ports:
+      - "5000:5000"
+    environment:
+      DYNAMO_ENDPOINT: http://dynamodb-local:8000
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: local
+      AWS_SECRET_ACCESS_KEY: local
+      TABLE_NAME: Players
+      PORT: 5000
+    depends_on:
+      - dynamodb-local
+    restart: unless-stopped
+
+  # React UI served by nginx (http://localhost:8080)
+  hangman:
+    build: .
+    container_name: hangman
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
