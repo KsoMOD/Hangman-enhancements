@@ -17,4 +17,4 @@ Claude generated:
 - **README:** the player stats, API, Postman and testing sections
 
 ## What I did
-- **I reviewed the code making sure a person could log on and it would save there W vs L unlless they said New Game. Also wrote the Orginal Hangman code and added on to it.**
+- **I reviewed the code making sure a person could log on and it would save their W vs L unless they said New Game. Also wrote the Orginal Hangman code and added on to it. Finally I fixed the issues that came up: I moved the project files to the repo root, removed a leftover container that caused a name conflict, recreated the .gitignore so node_modules wasn't committed, and applied the nginx fix so the game could reach the API in Codespaces.**
