@@ -17,4 +17,4 @@ Claude generated:
 - **README:** the player stats, API, Postman and testing sections
 
 ## What I did
-- **I reviewed the code making sure a person could log on and it would save there W vs L unlless they said New Game. Also wrote the Orginal Hangman code and added on to it.
+- **I reviewed the code making sure a person could log on and it would save there W vs L unlless they said New Game. Also wrote the Orginal Hangman code and added on to it.**

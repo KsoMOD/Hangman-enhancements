@@ -57,8 +57,8 @@ The player guesses a hidden word one letter at a time. Every wrong guess adds a 
 Requirements: [Docker Desktop](https://www.docker.com/products/docker-desktop/) (includes Docker Compose).
 
 ```bash
-git clone https://github.com/KsoMOD/Hangman.git
-cd hangman
+git clone https://github.com/KsoMOD/Hangman-enhancements.git
+cd Hangman-enhancements
 docker compose up --build
 ```
 
